@@ -1,7 +1,7 @@
 {
-  "build": 24,
-  "notes": "تصحيح أسماء الملخص: المرحل والمنصرف والمتاح (تبديل الكلمات فقط والأرقام زي ما هي)، مع نفس تحسينات build 23",
+  "build": 25,
+  "notes": "المتاح = المرحل + الدخل − المنصرف، وأسماء التابات على يسار الشكل والشكل في أقصى اليمين",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "bb92ec65b41552445d45410d4e0eda2ab18d5efab944fc169804fff2852c7db8"
+  "sha256": "1ac0afb2fea5db83f7cb74daf284525577f8f163d0994eef2ceb72e78b57151b"
 }
