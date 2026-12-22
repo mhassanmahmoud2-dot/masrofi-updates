@@ -1,7 +1,7 @@
 {
-  "build": 22,
-  "notes": "الأيقونة مدمجة في التحديث نفسه من غير خطوة منفصلة، والملخص بقى المتاح والمنصرف والمرحل، وقائمة اختيار التاريخ تقويم حديث ملون من داخل التطبيق، ومن غير قص كلام أو نقط: الخط يصغر على قد المكان أو الكلام ينزل تحت بعضه",
-  "url": "app.html",
-  "apk": "masrofi.apk",
-  "sha256": "73818a767e70c0c83739dee6ab883c8ce5ec03761ae6d2e29067bdf2cd1d4c85"
+  "build": 23,
+  "notes": "إصلاح فحص التحديث: رابط التحديث الرسمي بقى افتراضيًا داخل التطبيق، مع نفس تحسينات build 22 (الأيقونة مدمجة، المتاح والمنصرف والمرحل، تقويم ملون، وكلام كامل من غير نقط)",
+  "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
+  "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
+  "sha256": "7e9f311c846acab079fbd18a7822142e09d1ffca6801112793148345d70c29cc"
 }
