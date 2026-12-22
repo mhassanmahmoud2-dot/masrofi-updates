@@ -1,7 +1,7 @@
 {
-  "build": 25,
-  "notes": "المتاح = المرحل + الدخل − المنصرف، وأسماء التابات على يسار الشكل والشكل في أقصى اليمين",
+  "build": 26,
+  "notes": "فحص التحديث تلقائيًا عند فتح التطبيق وإشعار داخل البرنامج بزر تحديث الآن",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "1ac0afb2fea5db83f7cb74daf284525577f8f163d0994eef2ceb72e78b57151b"
+  "sha256": "0dce77a2faf01923129ccafacdd963afb5e61359c21dee09f0e17ea4ba5112d7"
 }
