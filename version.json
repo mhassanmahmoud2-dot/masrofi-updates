@@ -1,7 +1,7 @@
 {
-  "build": 26,
-  "notes": "فحص التحديث تلقائيًا عند فتح التطبيق وإشعار داخل البرنامج بزر تحديث الآن",
+  "build": 27,
+  "notes": "تخفيف البرنامج وإصلاح بطء وتهنيج اختيار التاريخ",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "0dce77a2faf01923129ccafacdd963afb5e61359c21dee09f0e17ea4ba5112d7"
+  "sha256": "612eaad369b8c70a0771630f9e4e38a4d49c3919afa2a209502137cf15579a47"
 }
