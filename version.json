@@ -1,7 +1,7 @@
 {
-  "build": 27,
-  "notes": "تخفيف البرنامج وإصلاح بطء وتهنيج اختيار التاريخ",
+  "build": 28,
+  "notes": "إصلاح اختيار التاريخ وإضافة وتعديل رسائل البنك مباشرة من الرسائل",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "612eaad369b8c70a0771630f9e4e38a4d49c3919afa2a209502137cf15579a47"
+  "sha256": "60d07d7c753186366a8e5fbca397369049a7599a9c7c27b01b080d1096918392"
 }
