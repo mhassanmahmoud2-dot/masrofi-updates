@@ -1,7 +1,8 @@
 {
-  "build": 30,
-  "notes": "إصلاح تثبيت الأيقونة الخارجية الجديدة (محفظة بخلفية شفافة)",
+  "build": 31,
+  "notes": "تحديث واحد: البرنامج والأيقونة معًا من داخل مصروفي",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "ca4068de7d1302cf234ed37eff70e1857d81c2fa9ce991336cc0dc9d40bec107"
+  "sha256": "4f360c73333ab2bea6d1b4615de4b17a233913970f57e5adef4094ca6f37052b",
+  "apkSha256": "edff1dc64b3aab619747b68b52ee326eb89844ae035380427d141cbf8129d14a"
 }
