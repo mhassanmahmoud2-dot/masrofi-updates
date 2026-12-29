@@ -1,7 +1,7 @@
 {
-  "build": 29,
-  "notes": "تخزين كبير على مساحة الموبايل مع ترحيل آمن، مراقبة مساحة، تحديث أخف، رسم جزئي",
+  "build": 30,
+  "notes": "إصلاح تثبيت الأيقونة الخارجية الجديدة (محفظة بخلفية شفافة)",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "50d3e2752ebd7a317f6d0a369f7620b8f77d4870bb6d60ab78aa176732a82ccb"
+  "sha256": "ca4068de7d1302cf234ed37eff70e1857d81c2fa9ce991336cc0dc9d40bec107"
 }
