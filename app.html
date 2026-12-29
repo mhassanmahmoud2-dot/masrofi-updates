@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{background:#FFFFFF}@media(prefers-color-scheme:dark){html,body{background:#111214}}.ac-big{display:flex;flex-direction:column;margin:6px 0}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!--MASROFI-APP build=34--><style>html,body{background:#FFFFFF}@media(prefers-color-scheme:dark){html,body{background:#111214}}.ac-big{display:flex;flex-direction:column;margin:6px 0}
 .ac-big>span{color:var(--muted);font-size:13px}
 .ac-big b{font-size:30px;line-height:1.3;color:var(--ac)}
 .ac-big b small{font-size:14px}
@@ -2977,7 +2977,7 @@ function homeLayout(o) {
   <div class="htabs">${homeTabs().map(k => `<button class="ht" data-act="htab" data-k="${k}" style="--hc:${HT[k][2]}" aria-pressed="${homeKey() === k}"><i>${HT[k][0]}</i><span>${HT[k][1]}</span>${bdg[k] ? `<em class="bdg">${bdg[k]}</em>` : ''}</button>`).join('')}</div>
   <div id="hpane">${homePane(o)}</div>`;
 }
-const BUILD_NOW = +window.APP_BUILD || 31; const OTA_MARK = //;
+const BUILD_NOW = +window.APP_BUILD || 34; const OTA_MARK = /<!--MASROFI-APP build=(\d+)-->/;
 function sha256hex(str) {
   const msg = new TextEncoder().encode(str), K = [], H = []; let n = 2, c = 0;
   while (c < 64) { let p = true; for (let i = 2; i * i <= n; i++) if (n % i === 0) { p = false; break; } if (p) { if (c < 8) H[c] = (Math.pow(n, .5) % 1) * 4294967296 | 0; K[c] = (Math.pow(n, 1 / 3) % 1) * 4294967296 | 0; c++; } n++; }
@@ -3049,7 +3049,9 @@ async function installApkOneTap(apkUrl, apkSha, build) {
 async function applyUpdateNow() {
   const u = S.upd; if (!u) return; toast('جاري تنزيل التحديث كاملًا مع الأيقونة…', 8000);
   try {
-    const html = await otaFetch(u.file); if (u.sha && sha256hex(html) !== u.sha) throw new Error('hash');
+    let html = await otaFetch(u.file + (u.file.includes('?') ? '&' : '?') + 't=' + Date.now());
+    if (u.sha && sha256hex(html) !== u.sha) { html = await otaFetch(u.file + (u.file.includes('?') ? '&' : '?') + 't=' + Date.now() + '-r'); }
+    if (u.sha && sha256hex(html) !== u.sha) throw new Error('hash');
     const inner = unwrapUpdate(html), mm = OTA_MARK.exec(inner); if (!mm || +mm[1] !== u.build) throw new Error('bad');
     _storeOta(inner, u.build);
     const apkUrl = u.apk || ICON_APK_URL;
