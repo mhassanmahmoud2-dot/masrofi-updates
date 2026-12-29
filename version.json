@@ -1,8 +1,8 @@
 {
-  "build": 34,
-  "notes": "إصلاح تنزيل التحديث: استعادة علامة الإصدار اللي شالها تنظيف الكود، وفحص كل أجزاء البرنامج",
+  "build": 35,
+  "notes": "فحص شامل: إعادة محاولة تثبيت الغلاف الأبيض لحد ما يتثبت فعلًا (الخلفية الخضراء من الغلاف القديم)، حذف كود ميت، منع إعادة رسم كاملة من الخلفية",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "28b95c77db11353f4af0b977f6af555447f0b43204b68eba76520ea553c896ca",
+  "sha256": "0c5a693b864a40103337b9cde4d8bde0dedb4f9a53f7eef30a07a5332449636b",
   "apkSha256": "bf811a603a6a255d5d36a2b62ae9c0e66e1dbfa9c7c4f0d6e481a3b9d8fc977c"
 }
