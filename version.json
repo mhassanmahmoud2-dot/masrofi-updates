@@ -1,7 +1,7 @@
 {
-  "build": 28,
-  "notes": "إصلاح اختيار التاريخ وإضافة وتعديل رسائل البنك مباشرة من الرسائل",
+  "build": 29,
+  "notes": "تخزين كبير على مساحة الموبايل مع ترحيل آمن، مراقبة مساحة، تحديث أخف، رسم جزئي",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "60d07d7c753186366a8e5fbca397369049a7599a9c7c27b01b080d1096918392"
+  "sha256": "50d3e2752ebd7a317f6d0a369f7620b8f77d4870bb6d60ab78aa176732a82ccb"
 }
