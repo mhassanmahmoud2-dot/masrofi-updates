@@ -1,8 +1,8 @@
 {
-  "build": 32,
-  "notes": "إصلاح تثبيت النسخة الجديدة والأيقونة",
+  "build": 33,
+  "notes": "إزالة الخلفية الخضراء عند الفتح وتخفيف الفتح، والتاب الحالي كله ينزل فقط من غير تغيير لون أو تأثير، وحذف الكود غير المستخدم",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "adc9aaf61a91a0e9132a494b481fceff2343a3d2834a004d6ec88de3159d6324",
-  "apkSha256": "1c67e7bf26aa4391b3a292504dbba4d79bf29a307cda0ef46fc0a5454c7f3cb1"
+  "sha256": "8401862a739bcd50478c15aac25f023e44a15400d9da2edbe0bcaa5679549354",
+  "apkSha256": "bf811a603a6a255d5d36a2b62ae9c0e66e1dbfa9c7c4f0d6e481a3b9d8fc977c"
 }
