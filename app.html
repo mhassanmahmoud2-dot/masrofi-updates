@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!--MASROFI-APP build=30--><style id="masrofi-css">[hidden]{display:none!important}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!--MASROFI-APP build=31--><style id="masrofi-css">[hidden]{display:none!important}
 .ht{background:color-mix(in srgb,var(--hc) 16%,#ffffff)!important;border-color:var(--hc)!important}
 .ht[aria-pressed="true"]{background:color-mix(in srgb,var(--hc) 34%,#ffffff)!important;color:#10202e!important}
 :root[data-theme="dark"] .ht{background:color-mix(in srgb,var(--hc) 30%,#15181c)!important;color:#f2f5f8!important}
@@ -3161,7 +3161,7 @@ function homeLayout(o) {
   <div id="hpane">${homePane(o)}</div>`;
 }
 /* ---------- in-app updates: no reinstall, data stays (update file or update link) ---------- */
-const BUILD_NOW = +window.APP_BUILD || 30; /* plain update file opened directly still knows its build */
+const BUILD_NOW = +window.APP_BUILD || 31; /* plain update file opened directly still knows its build */
 const OTA_MARK = /<!--MASROFI-APP build=(\d+)-->/;
 function sha256hex(str) {
   const msg = new TextEncoder().encode(str), K = [], H = []; let n = 2, c = 0;
@@ -3203,11 +3203,39 @@ async function checkUpdate(manual) {
   try {
     const j = JSON.parse(await otaFetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now() + '-' + Math.random().toString(36).slice(2)));
     if (+j.build > BUILD_NOW) {
-      S.upd = { build: +j.build, notes: String(j.notes || ''), file: new URL(String(j.url || 'app.html'), url).href, sha: String(j.sha256 || '').toLowerCase(), apk: j.apk ? new URL(String(j.apk), url).href : '' };
+      S.upd = { build: +j.build, notes: String(j.notes || ''), file: new URL(String(j.url || 'app.html'), url).href, sha: String(j.sha256 || '').toLowerCase(), apk: j.apk ? new URL(String(j.apk), url).href : '', apkSha: String(j.apkSha256 || '').toLowerCase() };
       if (S.updSeen !== S.upd.build) { S.updSeen = S.upd.build; if (window.Android && Android.notify) { try { Android.notify('🔄 تحديث جديد لمصروفي', 'إصدار ' + S.upd.build + (S.upd.notes ? ' — ' + S.upd.notes : '') + ' — افتح التطبيق واضغط «تحديث الآن»'); } catch (e) {} } }
       if (S.view !== 'onboard') { S.noAnim = true; render(); }
     } else { const had = !!S.upd; S.upd = null; if (had && S.view !== 'onboard') { S.noAnim = true; render(); } if (manual) toast('أنت على آخر إصدار'); }
   } catch (e) { if (manual) toast('تعذّر فحص التحديث، تأكد من الإنترنت'); } finally { S.updChecking = false; }
+}
+async function _sha256Bytes(buf) {
+  if (window.crypto && crypto.subtle) { const h = await crypto.subtle.digest('SHA-256', buf); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+  return '';
+}
+function _b64Bytes(buf) { const u = new Uint8Array(buf); let out = ''; for (let i = 0; i < u.length; i += 32768) out += btoa(String.fromCharCode.apply(null, u.subarray(i, i + 32768))); return out; }
+/* One tap: the update itself downloads the new signed APK inside the app and
+   opens Android's install approval. No browser, no separate download step.
+   New wrapper: native installApk (download+verify+PackageInstaller).
+   Old wrapper (no install bridge): download bytes here and save via the
+   existing saveFile bridge, so nothing is fetched outside the app. */
+async function installApkOneTap(apkUrl, apkSha, build) {
+  if (!NATIVE || !apkUrl) return false;
+  if (window.Android && typeof Android.installApk === 'function') {
+    toast('جاري تنزيل النسخة الجديدة من داخل البرنامج… وافق على التثبيت مرة واحدة وبياناتك تفضل زي ما هي', 8000);
+    Android.installApk(apkUrl, apkSha || '', String(build));
+    localStorage.setItem('icon_apk_build', String(build));
+    return true;
+  }
+  toast('جاري تنزيل النسخة الجديدة من داخل البرنامج…', 8000);
+  const r = await fetch(apkUrl, { cache: 'no-store' }); if (!r.ok) throw new Error('apk fetch');
+  const buf = await r.arrayBuffer();
+  if (apkSha) { const h = await _sha256Bytes(buf); if (h && h !== apkSha) throw new Error('apk hash'); }
+  const saved = Android.saveFile('masrofi-update.apk', _b64Bytes(buf), 'application/vnd.android.package-archive');
+  if (!saved) throw new Error('apk save');
+  localStorage.setItem('icon_apk_build', String(build));
+  toast('نزلت النسخة الجديدة جوه البرنامج واتحفظت في التنزيلات باسم masrofi-update.apk — دوس عليها مرة واحدة للتثبيت والأيقونة تتغير، وبياناتك تفضل زي ما هي', 9000);
+  return true;
 }
 async function applyUpdateNow() {
   const u = S.upd; if (!u) return; toast('جاري تنزيل التحديث كاملًا مع الأيقونة…', 8000);
@@ -3217,19 +3245,15 @@ async function applyUpdateNow() {
     _storeOta(inner, u.build);
     const apkUrl = u.apk || ICON_APK_URL;
     if (NATIVE && apkUrl && localStorage.getItem('icon_apk_build') !== String(u.build)) {
-      localStorage.setItem('icon_apk_build', String(u.build));
-      toast('التحديث جاهز… هيفتح تثبيت النسخة الجديدة بأيقونتها، وافق مرة واحدة وبياناتك تفضل زي ما هي', 7000);
-      setTimeout(() => { try { if (window.Android && Android.openUrl) Android.openUrl(apkUrl); else window.open(apkUrl, '_blank'); } catch (e) { try { location.href = apkUrl; } catch (e2) {} } }, 900);
+      await installApkOneTap(apkUrl, u.apkSha, u.build);
     } else { toast('تم تنزيل التحديث… يُعاد تشغيل التطبيق الآن', 3000); setTimeout(() => location.reload(), 900); }
   } catch (e) { toast('تعذّر تنزيل التحديث، جرّب لاحقًا أو استخدم «تحديث من ملف»'); }
 }
-/* build22 first open after updating from build21: finish the same update by
-   installing the signed APK (bills icon) once — no separate button/banner */
+/* first open after OTA: finish the same one-tap update inside the app */
 setTimeout(() => { try {
-  if (NATIVE && BUILD_NOW >= 30 && localStorage.getItem('icon_apk_build') !== String(BUILD_NOW) && !localStorage.getItem('icon_upd_started_'+BUILD_NOW)) {
-    localStorage.setItem('icon_apk_build', String(BUILD_NOW)); localStorage.setItem('icon_upd_started_'+BUILD_NOW,'1');
-    toast('بنكمل التحديث: هيفتح تثبيت النسخة الجديدة بأيقونتها، وافق مرة واحدة وبياناتك تفضل زي ما هي', 7000);
-    setTimeout(() => { try { if (window.Android && Android.openUrl) Android.openUrl(ICON_APK_URL); else window.open(ICON_APK_URL, '_blank'); } catch (e) {} }, 1600);
+  if (NATIVE && BUILD_NOW >= 31 && localStorage.getItem('icon_apk_build') !== String(BUILD_NOW) && !localStorage.getItem('icon_upd_started_'+BUILD_NOW)) {
+    localStorage.setItem('icon_upd_started_'+BUILD_NOW,'1');
+    installApkOneTap(ICON_APK_URL, '', BUILD_NOW).catch(() => { localStorage.removeItem('icon_upd_started_'+BUILD_NOW); });
   }
 } catch (e) {} }, 2500);
 const updBanner = () => S.upd ? `<div class="upd"><span>🔄 تحديث جديد (إصدار ${S.upd.build})${S.upd.notes ? ' — ' + esc(S.upd.notes) : ''}</span><button class="btn sm primary" data-act="otaApply">تحديث الآن</button></div>` : '';
