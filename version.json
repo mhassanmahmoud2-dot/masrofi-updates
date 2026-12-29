@@ -1,8 +1,8 @@
 {
-  "build": 31,
-  "notes": "تحديث واحد: البرنامج والأيقونة معًا من داخل مصروفي",
+  "build": 32,
+  "notes": "إصلاح تثبيت النسخة الجديدة والأيقونة",
   "url": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/app.html",
   "apk": "https://raw.githubusercontent.com/mhassanmahmoud2-dot/masrofi-updates/main/masrofi.apk",
-  "sha256": "4f360c73333ab2bea6d1b4615de4b17a233913970f57e5adef4094ca6f37052b",
-  "apkSha256": "edff1dc64b3aab619747b68b52ee326eb89844ae035380427d141cbf8129d14a"
+  "sha256": "adc9aaf61a91a0e9132a494b481fceff2343a3d2834a004d6ec88de3159d6324",
+  "apkSha256": "1c67e7bf26aa4391b3a292504dbba4d79bf29a307cda0ef46fc0a5454c7f3cb1"
 }
