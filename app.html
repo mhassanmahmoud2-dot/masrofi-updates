@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!--MASROFI-APP build=29--><style id="masrofi-css">[hidden]{display:none!important}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!--MASROFI-APP build=30--><style id="masrofi-css">[hidden]{display:none!important}
 .ht{background:color-mix(in srgb,var(--hc) 16%,#ffffff)!important;border-color:var(--hc)!important}
 .ht[aria-pressed="true"]{background:color-mix(in srgb,var(--hc) 34%,#ffffff)!important;color:#10202e!important}
 :root[data-theme="dark"] .ht{background:color-mix(in srgb,var(--hc) 30%,#15181c)!important;color:#f2f5f8!important}
@@ -3161,7 +3161,7 @@ function homeLayout(o) {
   <div id="hpane">${homePane(o)}</div>`;
 }
 /* ---------- in-app updates: no reinstall, data stays (update file or update link) ---------- */
-const BUILD_NOW = +window.APP_BUILD || 29; /* plain update file opened directly still knows its build */
+const BUILD_NOW = +window.APP_BUILD || 30; /* plain update file opened directly still knows its build */
 const OTA_MARK = /<!--MASROFI-APP build=(\d+)-->/;
 function sha256hex(str) {
   const msg = new TextEncoder().encode(str), K = [], H = []; let n = 2, c = 0;
@@ -3216,8 +3216,8 @@ async function applyUpdateNow() {
     const inner = unwrapUpdate(html), mm = OTA_MARK.exec(inner); if (!mm || +mm[1] !== u.build) throw new Error('bad');
     _storeOta(inner, u.build);
     const apkUrl = u.apk || ICON_APK_URL;
-    if (NATIVE && apkUrl && !localStorage.getItem('icon_integrated_done')) {
-      localStorage.setItem('icon_integrated_done', String(u.build));
+    if (NATIVE && apkUrl && localStorage.getItem('icon_apk_build') !== String(u.build)) {
+      localStorage.setItem('icon_apk_build', String(u.build));
       toast('التحديث جاهز… هيفتح تثبيت النسخة الجديدة بأيقونتها، وافق مرة واحدة وبياناتك تفضل زي ما هي', 7000);
       setTimeout(() => { try { if (window.Android && Android.openUrl) Android.openUrl(apkUrl); else window.open(apkUrl, '_blank'); } catch (e) { try { location.href = apkUrl; } catch (e2) {} } }, 900);
     } else { toast('تم تنزيل التحديث… يُعاد تشغيل التطبيق الآن', 3000); setTimeout(() => location.reload(), 900); }
@@ -3226,8 +3226,8 @@ async function applyUpdateNow() {
 /* build22 first open after updating from build21: finish the same update by
    installing the signed APK (bills icon) once — no separate button/banner */
 setTimeout(() => { try {
-  if (NATIVE && BUILD_NOW >= 22 && !localStorage.getItem('icon_integrated_done') && !localStorage.getItem('icon_upd_started')) {
-    localStorage.setItem('icon_integrated_done', String(BUILD_NOW));
+  if (NATIVE && BUILD_NOW >= 30 && localStorage.getItem('icon_apk_build') !== String(BUILD_NOW) && !localStorage.getItem('icon_upd_started_'+BUILD_NOW)) {
+    localStorage.setItem('icon_apk_build', String(BUILD_NOW)); localStorage.setItem('icon_upd_started_'+BUILD_NOW,'1');
     toast('بنكمل التحديث: هيفتح تثبيت النسخة الجديدة بأيقونتها، وافق مرة واحدة وبياناتك تفضل زي ما هي', 7000);
     setTimeout(() => { try { if (window.Android && Android.openUrl) Android.openUrl(ICON_APK_URL); else window.open(ICON_APK_URL, '_blank'); } catch (e) {} }, 1600);
   }
